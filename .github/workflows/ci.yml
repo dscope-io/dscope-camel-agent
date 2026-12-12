@@ -89,8 +89,10 @@ jobs:
           done
           mvn_ci -f .ci-deps/mcp/pom.xml -DskipTests install
           require io/dscope/camel camel-mcp 1.5.0
-          mvn_ci -f .ci-deps/a2a/pom.xml -pl camel-a2a-component -am -DskipTests install
+          # Do not resolve the unrelated A2A samples reactor: its parent still points at 1.0.1.
+          mvn_ci -N -f .ci-deps/a2a/pom.xml -DskipTests install
           require io/dscope/camel camel-a2a 1.2.0 pom
+          mvn_ci -f .ci-deps/a2a/camel-a2a-component/pom.xml -DskipTests install
           require io/dscope/camel camel-a2a-component 1.2.0
 
       - name: Build and test
