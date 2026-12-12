@@ -13,7 +13,7 @@
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
-    <camel.version>4.20.0</camel.version>
+    <camel.version>4.22.3</camel.version>
     <camel.mcp.version>1.5.0</camel.mcp.version>
     <undertow.version>2.3.21.Final</undertow.version>
     <jackson.version>2.20.0</jackson.version>
