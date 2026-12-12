@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: dscope-io/dscope-camel-persistence
-          ref: add2af59bf5d6283007d2ede495f03bd44259f39
+          ref: ae71df23ba4f4dbedec1bfa623988d1386fe590f
           path: .ci-deps/persistence
           persist-credentials: false
 
@@ -72,7 +72,8 @@ jobs:
             fi
           }
           pin ic4j-camel "77b8fb474921862ce47cf121c899ff1c5363ff3e"
-          pin persistence "add2af59bf5d6283007d2ede495f03bd44259f39"
+          # Use the latest 1.3.0 source revision, which contains IdGenerator.newUlid().
+          pin persistence "ae71df23ba4f4dbedec1bfa623988d1386fe590f"
           pin mcp "e3738207894e131d393c13bc5d365ec09ea6ad50"
           pin a2a "0e3170ab59f05c0623e507a1c6c30ea05b157270"
           # Package dependencies, not their separate test suites. Agent verify runs below.
